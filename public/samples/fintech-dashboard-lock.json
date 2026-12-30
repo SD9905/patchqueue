@@ -1,0 +1,72 @@
+{
+  "name": "nova-fintech-dashboard",
+  "version": "1.9.0",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "nova-fintech-dashboard",
+      "version": "1.9.0",
+      "dependencies": {
+        "next": "14.2.20",
+        "axios": "1.6.0",
+        "jquery": "3.4.1",
+        "report-exporter": "2.1.0",
+        "lucide-react": "0.460.0"
+      }
+    },
+    "node_modules/next": {
+      "version": "14.2.20",
+      "dependencies": {
+        "postcss": "8.4.20",
+        "tar": "6.1.11"
+      }
+    },
+    "node_modules/postcss": {
+      "version": "8.4.20"
+    },
+    "node_modules/tar": {
+      "version": "6.1.11",
+      "dependencies": {
+        "minimatch": "3.0.4"
+      }
+    },
+    "node_modules/minimatch": {
+      "version": "3.0.4",
+      "dependencies": {
+        "braces": "3.0.2"
+      }
+    },
+    "node_modules/braces": {
+      "version": "3.0.2"
+    },
+    "node_modules/axios": {
+      "version": "1.6.0",
+      "dependencies": {
+        "follow-redirects": "1.15.4"
+      }
+    },
+    "node_modules/follow-redirects": {
+      "version": "1.15.4"
+    },
+    "node_modules/jquery": {
+      "version": "3.4.1"
+    },
+    "node_modules/report-exporter": {
+      "version": "2.1.0",
+      "dependencies": {
+        "lodash": "4.17.20",
+        "dompurify": "2.4.0"
+      }
+    },
+    "node_modules/lodash": {
+      "version": "4.17.20"
+    },
+    "node_modules/dompurify": {
+      "version": "2.4.0"
+    },
+    "node_modules/lucide-react": {
+      "version": "0.460.0"
+    }
+  }
+}

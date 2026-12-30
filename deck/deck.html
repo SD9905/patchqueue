@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>PatchQueue Pitch Deck</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #020617; color: #f8fafc; }
+  .slide {
+    width: 1280px; height: 720px; padding: 54px 68px; position: relative;
+    background: radial-gradient(circle at 88% 12%, rgba(56,189,248,0.14), transparent 42%),
+                radial-gradient(circle at 12% 92%, rgba(16,185,129,0.10), transparent 40%),
+                #020617;
+    page-break-after: always; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+    border-bottom: 1px solid #0f172a;
+  }
+  .slide:last-child { page-break-after: auto; }
+  .tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600;
+         color: #38bdf8; background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35);
+         padding: 5px 12px; border-radius: 999px; letter-spacing: 0.06em; text-transform: uppercase; }
+  h1 { font-size: 54px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; margin-top: 18px; }
+  h2 { font-size: 36px; font-weight: 700; letter-spacing: -0.02em; margin-top: 12px; color: #f8fafc; }
+  .sub { font-size: 22px; color: #94a3b8; line-height: 1.45; margin-top: 16px; max-width: 920px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 26px; flex: 1; align-items: stretch; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 26px; }
+  .card { background: rgba(15,23,42,0.85); border: 1px solid #1e293b; border-radius: 14px; padding: 24px; }
+  .card h3 { font-size: 19px; font-weight: 700; color: #38bdf8; margin-bottom: 10px; }
+  .card p, .card li { font-size: 16px; color: #cbd5e1; line-height: 1.5; }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 8px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 28px; }
+  .kpi { background: rgba(15,23,42,0.9); border: 1px solid #1e293b; border-radius: 12px; padding: 20px; }
+  .kpi .v { font-family: 'JetBrains Mono', monospace; font-size: 36px; font-weight: 800; color: #38bdf8; }
+  .kpi .v.red { color: #fb7185; }
+  .kpi .v.green { color: #34d399; }
+  .kpi .l { font-size: 13px; color: #94a3b8; margin-top: 6px; }
+  .shot { width: 100%; border-radius: 10px; border: 1px solid #334155; display: block; object-fit: cover; }
+  .mono { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #34d399; }
+  .tbl { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 15px; }
+  .tbl th, .tbl td { border-bottom: 1px solid #1e293b; padding: 11px 14px; text-align: left; }
+  .tbl th { color: #94a3b8; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .footer { display: flex; justify-content: space-between; font-size: 13px; color: #64748b; font-family: 'JetBrains Mono', monospace; padding-top: 14px; border-top: 1px solid #0f172a; }
+</style>
+</head>
+<body>
+
+<!-- Slide 1: Title & Hook -->
+<section class="slide">
+  <div>
+    <span class="tag">BeyondTomorrow Summit · Chapter 02 · Cybersecurity</span>
+    <h1>PatchQueue</h1>
+    <p class="sub" style="font-size:28px;color:#e2e8f0;margin-top:12px;">Dependency Blast-Radius &amp; Minimal Upgrade Desk</p>
+    <p class="sub">Turn noisy CVE dumps into the fewest direct package upgrades that eliminate maximum real-world exploit risk — 100% in your browser, at $0 cost.</p>
+    <div class="kpi-row">
+      <div class="kpi"><div class="v">0–100</div><div class="l">5-Factor Explainable Score</div></div>
+      <div class="kpi"><div class="v red">1,874</div><div class="l">Bundled CISA KEV CVEs</div></div>
+      <div class="kpi"><div class="v green">$0</div><div class="l">Backend &amp; API Cost</div></div>
+      <div class="kpi"><div class="v">100%</div><div class="l">Client-Side Privacy</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>Sara Dana · Solo Entry</span><span>github.com/SD9905/patchqueue</span><span>01 / 09</span></div>
+</section>
+
+<!-- Slide 2: Problem -->
+<section class="slide">
+  <div>
+    <span class="tag">01 · The Problem</span>
+    <h2>Alert Fatigue Hides Actively Exploited Risk</h2>
+    <p class="sub">Running <span class="mono">npm audit</span> or generating an SBOM overwhelms small teams with dozens of flat warnings — without telling them what to fix first.</p>
+    <div class="grid3">
+      <div class="card">
+        <h3>CVSS ≠ Exploitability</h3>
+        <p>Traditional scanners rank theoretical CVSS 8.0 bugs beside actively exploited CISA KEV vulnerabilities with 90%+ 30-day EPSS exploit probability.</p>
+      </div>
+      <div class="card">
+        <h3>Transitive Blindness</h3>
+        <p>Vulnerabilities often live 2–3 levels deep (<span class="mono">lodash</span>, <span class="mono">qs</span>, <span class="mono">minimist</span>). Teams struggle to see which direct dependency pulls them in.</p>
+      </div>
+      <div class="card">
+        <h3>No Optimal Fix Order</h3>
+        <p>Upgrading 30 packages breaks builds. Maintainers need the <strong>minimal set of direct upgrades</strong> that eliminates 90–100% of exploit-weighted risk.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>PatchQueue · Cybersecurity Track</span><span>Problem Statement</span><span>02 / 09</span></div>
+</section>
+
+<!-- Slide 3: Solution -->
+<section class="slide">
+  <div>
+    <span class="tag">02 · The Solution</span>
+    <h2>From Raw Lockfile to Minimal PR Checklist in Seconds</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>1. Live Free Threat Intelligence</h3>
+        <ul>
+          <li>Parses <span class="mono">package-lock.json</span> (v2/v3), <span class="mono">package.json</span>, and CycloneDX 1.5 JSON SBOMs locally.</li>
+          <li>Batch-queries <strong>OSV.dev</strong> + <strong>FIRST EPSS</strong> directly from the browser.</li>
+          <li>Matches against bundled <strong>CISA KEV</strong> catalog (dated 2026-12-30, zero CORS issues).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>2. Actionable Engineering Outputs</h3>
+        <ul>
+          <li><strong>Triage Desk:</strong> Filterable queue + 5-factor score breakdown drawer.</li>
+          <li><strong>Blast-Radius Graph:</strong> Interactive React Flow Root → Direct → Transitive view.</li>
+          <li><strong>Minimal Upgrade Plan:</strong> Greedy set-cover burn-down + one-shot <span class="mono">npm install</span> + Markdown PR checklist, CSV, JSON export.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>PatchQueue · Cybersecurity Track</span><span>Solution Overview</span><span>03 / 09</span></div>
+</section>
+
+<!-- Slide 4: Live Product Screenshots -->
+<section class="slide">
+  <div>
+    <span class="tag">03 · Live Product</span>
+    <h2>Operational Dashboard — Verified on Real Threat Intel</h2>
+    <div class="grid2" style="margin-top:18px;">
+      <div class="card" style="padding:14px;">
+        <img class="shot" src="../docs/screenshots/01-triage-desk.png" alt="Triage Desk" />
+        <p style="margin-top:10px;font-size:14px;"><strong>Triage Desk:</strong> 70 real findings across 14/17 packages → 1 CISA KEV flagged, 5 direct upgrades clear 100% of risk.</p>
+      </div>
+      <div class="card" style="padding:14px;">
+        <img class="shot" src="../docs/screenshots/02-blast-radius-graph.png" alt="Blast Radius Graph" />
+        <p style="margin-top:10px;font-size:14px;"><strong>Blast-Radius Graph:</strong> Animated red edge to CISA KEV node (<span class="mono">CVE-2021-21315</span>, EPSS 90.7%) + clearing upgrade.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>PatchQueue · Cybersecurity Track</span><span>Live Product Proof</span><span>04 / 09</span></div>
+</section>
+
+<!-- Slide 5: Architecture & Original Engine -->
+<section class="slide">
+  <div>
+    <span class="tag">04 · Technical Architecture</span>
+    <h2>Substantial Original Engine (Not a Prompt Wrapper)</h2>
+    <table class="tbl">
+      <thead><tr><th>Module</th><th>Algorithm / Engineering</th><th>Output</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">parsers.ts</td><td>Strict lockfile v2/v3 + CycloneDX 1.5 parser + BFS shortest-depth &amp; direct-ancestor graph</td><td>Unified DependencyGraph + typed errors</td></tr>
+        <tr><td class="mono">intel.ts</td><td>Chunked OSV.dev batch + concurrency-8 detail fetch + CVSS v3 vector estimator + FIRST EPSS</td><td>Normalized advisories + offline fallback</td></tr>
+        <tr><td class="mono">scorer.ts</td><td>5-factor model: CVSS (30) + EPSS^0.55 (25) + CISA KEV (20) + Blast Radius (15) + Fixability (10)</td><td>Auditable 0–100 priority + breakdown</td></tr>
+        <tr><td class="mono">planner.ts</td><td>Greedy weighted set-cover maximizing risk points removed per direct upgrade</td><td>Ordered upgrade queue + mitigations</td></tr>
+        <tr><td class="mono">ai-brief.ts</td><td>Instant deterministic memo + opt-in local Transformers.js (<span class="mono">LaMini-Flan-T5-78M</span>)</td><td>Plain-language executive brief</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footer"><span>PatchQueue · Cybersecurity Track</span><span>Engine Architecture</span><span>05 / 09</span></div>
+</section>
+
+<!-- Slide 6: Privacy & $0 Scalability -->
+<section class="slide">
+  <div>
+    <span class="tag">05 · Privacy &amp; $0 Scalability</span>
+    <h2>Zero Servers, Zero API Keys, Zero Lockfile Egress</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Privacy by Architecture</h3>
+        <ul>
+          <li>Proprietary lockfiles and internal package names are parsed in local browser RAM.</li>
+          <li>No backend database, no account sign-up, no telemetry.</li>
+          <li>Optional AI brief runs locally via WebAssembly/Transformers.js — zero prompts sent to third-party LLMs.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Built to Scale at $0/Month</h3>
+        <ul>
+          <li>Static Vite production bundle served over GitHub Pages CDN.</li>
+          <li>10,000 concurrent engineers cost $0 in server compute because every browser runs its own analysis.</li>
+          <li>Bundled CISA KEV snapshot compresses to just <strong>57 KB gzipped</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>PatchQueue · Cybersecurity Track</span><span>Feasibility &amp; Scalability</span><span>06 / 09</span></div>
+</section>
+
+<!-- Slide 7: Judging Criteria Alignment -->
+<section class="slide">
+  <div>
+    <span class="tag">06 · Rubric Alignment</span>
+    <h2>Engineered for Every BeyondTomorrow Criterion</h2>
+    <table class="tbl">
+      <thead><tr><th>Criterion</th><th>Weight</th><th>How PatchQueue Delivers</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Technical Implementation</strong></td><td class="mono">25%</td><td>Strict TypeScript, 5 original engine modules, 11 Vitest tests, Playwright E2E, GitHub Actions CI/CD.</td></tr>
+        <tr><td><strong>Innovation &amp; Creativity</strong></td><td class="mono">20%</td><td>Exploit-weighted set-cover planner + blast-radius graph + optional local Transformers.js brief.</td></tr>
+        <tr><td><strong>Problem Relevance &amp; Impact</strong></td><td class="mono">20%</td><td>Cuts 70+ raw CVEs down to 5 high-leverage direct upgrades in seconds.</td></tr>
+        <tr><td><strong>Feasibility &amp; Scalability</strong></td><td class="mono">15%</td><td>$0 static hosting, public APIs, zero backend bottlenecks.</td></tr>
+        <tr><td><strong>User Experience &amp; Design</strong></td><td class="mono">10%</td><td>Clean dark/light dashboard built on <span class="mono">satnaing/shadcn-admin</span> (MIT) with full attribution.</td></tr>
+        <tr><td><strong>Presentation &amp; Future Potential</strong></td><td class="mono">10%</td><td>Live demo, reproducible docs, clear path to GitHub Action &amp; SPDX support.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footer"><span>PatchQueue · Cybersecurity Track</span><span>Evaluation Alignment</span><span>07 / 09</span></div>
+</section>
+
+<!-- Slide 8: Validation & Edge-Case Testing -->
+<section class="slide">
+  <div>
+    <span class="tag">07 · Verification</span>
+    <h2>Tested End-to-End with Real Edge Cases</h2>
+    <div class="grid2" style="margin-top:18px;">
+      <div class="card" style="padding:14px;">
+        <img class="shot" src="../docs/screenshots/03-upgrade-plan.png" alt="Upgrade Plan" />
+        <p style="margin-top:10px;font-size:14px;"><strong>Minimal Upgrade Plan:</strong> Burn-down curve + one-shot command + Markdown PR checklist export.</p>
+      </div>
+      <div class="card" style="padding:14px;">
+        <img class="shot" src="../docs/screenshots/04-edge-case-validation.png" alt="Edge Case Validation" />
+        <p style="margin-top:10px;font-size:14px;"><strong>Edge-Case Resilience:</strong> Malformed JSON &amp; empty lockfiles show typed error codes &amp; recovery hints with 0 crashes.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>PatchQueue · Cybersecurity Track</span><span>11/11 Unit Tests · 0 Console Errors</span><span>08 / 09</span></div>
+</section>
+
+<!-- Slide 9: Future Roadmap -->
+<section class="slide">
+  <div>
+    <span class="tag">08 · Future Roadmap</span>
+    <h2>Where PatchQueue Goes Next</h2>
+    <div class="grid3">
+      <div class="card">
+        <h3>Phase 1 · More Ecosystems</h3>
+        <p>Add native browser parsers for <span class="mono">yarn.lock</span>, <span class="mono">pnpm-lock.yaml</span>, <span class="mono">poetry.lock</span>, <span class="mono">Cargo.lock</span>, and SPDX 2.3 JSON.</p>
+      </div>
+      <div class="card">
+        <h3>Phase 2 · Override Diffs</h3>
+        <p>Emit ready-to-apply <span class="mono">package.json</span> <span class="mono">overrides</span> patches when a direct parent hasn't released a bump yet.</p>
+      </div>
+      <div class="card">
+        <h3>Phase 3 · GitHub Action</h3>
+        <p>Drop-in CI Action that posts the PatchQueue minimal upgrade checklist directly onto every dependency PR.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:26px;display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="font-size:18px;font-weight:700;">Thank You — Ready for Live Q&amp;A</div>
+        <div style="font-size:14px;color:#94a3b8;margin-top:4px;">PatchQueue · MIT License · Built by Sara Dana for BeyondTomorrow Summit Chapter 02</div>
+      </div>
+      <div class="mono">sd9905.github.io/patchqueue</div>
+    </div>
+  </div>
+  <div class="footer"><span>PatchQueue · Cybersecurity Track</span><span>Roadmap</span><span>09 / 09</span></div>
+</section>
+
+</body>
+</html>
